@@ -1,12 +1,12 @@
-FROM crashvb/base:24.04-202508010159@sha256:f7b3a015c749980c2427241686134908e4f82e2c0b72688dac37cb59e4e05169 AS parent
+FROM crashvb/base:26.04-202612190305@sha256:707ed0ade2286d561a20053070b8271796f2c1994c810c8d0cfef9fefa31b27e AS parent
 
-FROM jenkins/agent:alpine-jdk12@sha256:4c79c3fffb35027c7c000cd6cdaa0db61ba4dcc78a53f465a13857f5dfc6413b
+FROM jenkins/agent:alpine-jdk25@sha256:8203845546bd32ea861cb7908e7473d5103a5868efe8688c9b9e564bd4fd3dd6
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:4c79c3fffb35027c7c000cd6cdaa0db61ba4dcc78a53f465a13857f5dfc6413b" \
-	org.opencontainers.image.base.name="jenkins/agent:alpine-jdk17" \
+	org.opencontainers.image.base.digest="sha256:8203845546bd32ea861cb7908e7473d5103a5868efe8688c9b9e564bd4fd3dd6" \
+	org.opencontainers.image.base.name="jenkins/agent:alpine-jdk25" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="The 'Official Jenkins Agent Base Docker image' with the docker-cli package." \
 	org.opencontainers.image.licenses="Apache-2.0" \
@@ -22,7 +22,7 @@ USER root
 COPY --from=parent /sbin/healthcheck /sbin/
 COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
 # hadolint ignore=DL3018
-RUN apk add --no-cache docker-cli
+RUN apk add --no-cache docker-cli docker-cli-buildx
 
 # Configure: entrypoint
 ENV EP_RUN=/var/local/container_initialized
