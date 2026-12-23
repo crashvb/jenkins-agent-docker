@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612190305@sha256:707ed0ade2286d561a20053070b8271796f2c1994c810c8d0cfef9fefa31b27e AS parent
+FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
 
 FROM jenkins/agent:alpine-jdk25@sha256:8203845546bd32ea861cb7908e7473d5103a5868efe8688c9b9e564bd4fd3dd6
 ARG org_opencontainers_image_created=undefined
