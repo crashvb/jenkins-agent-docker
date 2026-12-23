@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
+FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
 
 FROM jenkins/agent:alpine-jdk25@sha256:8203845546bd32ea861cb7908e7473d5103a5868efe8688c9b9e564bd4fd3dd6
 ARG org_opencontainers_image_created=undefined
@@ -19,8 +19,8 @@ LABEL \
 USER root
 
 # Install packages, download files ...
-COPY --from=parent /sbin/healthcheck /sbin/
-COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
+COPY --from=parent /usr/sbin/healthcheck /usr/sbin/
+COPY --from=parent /usr/lib/entrypoint.sh /usr/lib/
 # hadolint ignore=DL3018
 RUN apk add --no-cache docker-cli docker-cli-buildx
 
@@ -33,7 +33,7 @@ RUN echo "Container initialized during build" > "${EP_RUN}" && \
 # Configure: healthcheck
 COPY healthcheck.jshell /etc/healthcheck.d/jshell
 
-HEALTHCHECK CMD /sbin/healthcheck
+HEALTHCHECK CMD /usr/sbin/healthcheck
 
 ARG user=jenkins
 USER ${user}
